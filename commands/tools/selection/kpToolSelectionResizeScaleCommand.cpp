@@ -11,6 +11,7 @@
 
 #include "document/kpDocument.h"
 #include "environments/commands/kpCommandEnvironment.h"
+#include "environments/tools/kpToolEnvironment.h"
 #include "kpDefs.h"
 #include "kpLogCategories.h"
 #include "layers/selections/image/kpAbstractImageSelection.h"
@@ -140,11 +141,22 @@ void kpToolSelectionResizeScaleCommand::resizeScaleAndMove(bool delayed)
         Q_ASSERT(dynamic_cast<kpAbstractImageSelection *>(m_originalSelectionPtr));
         auto *imageSel = dynamic_cast<kpAbstractImageSelection *>(m_originalSelectionPtr);
 
+        const bool smooth = !delayed;
+        const bool blocky = kpToolEnvironment::blockyUpscaling;
+        const bool shrinks = m_newWidth < imageSel->width() || m_newHeight < imageSel->height();
+
+        QImage image = imageSel->baseImage();
+        if (smooth && blocky) {
+            // blocky upscaling: average along shrinking axes, then duplicate pixels along growing axes
+            image = kpPixmapFX::scale(image, qMin(m_newWidth, image.width()), qMin(m_newHeight, image.height()), true);
+        }
+        image = kpPixmapFX::scale(image, m_newWidth, m_newHeight, smooth && !blocky);
+
         newSelPtr = new kpRectangularImageSelection(QRect(imageSel->x(), imageSel->y(), m_newWidth, m_newHeight),
-                                                    kpPixmapFX::scale(imageSel->baseImage(), m_newWidth, m_newHeight, !delayed /*if not delayed, smooth*/),
+                                                    image,
                                                     imageSel->transparency());
 
-        if (delayed) {
+        if (delayed && (shrinks || !blocky)) {
             // Call self (once) with delayed==false in 200ms
             m_smoothScaleTimer->start(200 /*ms*/);
         }

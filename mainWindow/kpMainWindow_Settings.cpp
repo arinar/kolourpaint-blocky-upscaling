@@ -47,6 +47,11 @@ void kpMainWindow::setupSettingsMenuActions()
     action->setChecked(kpToolEnvironment::drawAntiAliased);
     connect(action, &KToggleAction::triggered, this, &kpMainWindow::slotDrawAntiAliasedToggled);
 
+    action = ac->add<KToggleAction>(QStringLiteral("settings_blocky_upscaling"));
+    action->setText(i18nc("@action:inmenu", "Blocky Upscaling"));
+    action->setChecked(kpToolEnvironment::blockyUpscaling);
+    connect(action, &KToggleAction::triggered, this, &kpMainWindow::slotBlockyUpscalingToggled);
+
     d->actionKeyBindings = KStandardAction::keyBindings(this, SLOT(slotKeyBindings()), ac);
 
     KStandardAction::configureToolbars(this, SLOT(configureToolbars()), actionCollection());
@@ -112,6 +117,18 @@ void kpMainWindow::slotDrawAntiAliasedToggled(bool on)
     KConfigGroup cfg(KSharedConfig::openConfig(), QStringLiteral(kpSettingsGroupGeneral));
 
     cfg.writeEntry(kpSettingDrawAntiAliased, kpToolEnvironment::drawAntiAliased);
+    cfg.sync();
+}
+
+//---------------------------------------------------------------------
+
+void kpMainWindow::slotBlockyUpscalingToggled(bool on)
+{
+    kpToolEnvironment::blockyUpscaling = on;
+
+    KConfigGroup cfg(KSharedConfig::openConfig(), QStringLiteral(kpSettingsGroupGeneral));
+
+    cfg.writeEntry(kpSettingBlockyUpscaling, kpToolEnvironment::blockyUpscaling);
     cfg.sync();
 }
 

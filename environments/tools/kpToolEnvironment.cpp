@@ -21,6 +21,7 @@
 //--------------------------------------------------------------------------------
 
 bool kpToolEnvironment::drawAntiAliased = true;
+bool kpToolEnvironment::blockyUpscaling = false;
 
 //--------------------------------------------------------------------------------
 

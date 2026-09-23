@@ -126,6 +126,7 @@ public:
     void fitToPage() const;
 
     static bool drawAntiAliased;
+    static bool blockyUpscaling;
 
 private:
     struct kpToolEnvironmentPrivate *const d;

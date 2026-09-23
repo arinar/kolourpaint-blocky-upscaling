@@ -583,6 +583,7 @@ private Q_SLOTS:
     void slotEnableSettingsShowPath();
     void slotShowPathToggled();
     void slotDrawAntiAliasedToggled(bool on);
+    void slotBlockyUpscalingToggled(bool on);
 
     void slotKeyBindings();
 

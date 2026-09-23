@@ -86,6 +86,7 @@ void kpMainWindow::readGeneralSettings()
     d->configShowPath = cfg.readEntry(kpSettingShowPath, false);
     d->moreEffectsDialogLastEffect = cfg.readEntry(kpSettingMoreEffectsLastEffect, 0);
     kpToolEnvironment::drawAntiAliased = cfg.readEntry(kpSettingDrawAntiAliased, true);
+    kpToolEnvironment::blockyUpscaling = cfg.readEntry(kpSettingBlockyUpscaling, false);
 
     if (cfg.hasKey(kpSettingOpenImagesInSameWindow)) {
         d->configOpenImagesInSameWindow = cfg.readEntry(kpSettingOpenImagesInSameWindow, false);
