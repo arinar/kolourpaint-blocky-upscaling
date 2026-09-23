@@ -27,7 +27,9 @@
 //--------------------------------------------------------------------------------
 
 kpToolSelectionResizeScaleCommand::kpToolSelectionResizeScaleCommand(kpCommandEnvironment *environ)
-    : kpNamedCommand(environ->textSelection() ? i18n("Text: Resize Box") : i18n("Selection: Smooth Scale"), environ)
+    : kpNamedCommand(environ->textSelection() ? i18n("Text: Resize Box")
+            : kpToolEnvironment::blockyUpscaling ? i18nc("@action:inmenu undo entry", "Selection: Blocky Scale")
+            : i18n("Selection: Smooth Scale"), environ)
     , m_smoothScaleTimer(new QTimer(this))
 {
     m_originalSelectionPtr = selection()->clone();
