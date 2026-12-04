@@ -54,6 +54,10 @@ void kpAbstractSelectionTool::keyPressEvent(QKeyEvent *e)
 
             int dx, dy;
             arrowKeyPressDirection(e, &dx, &dy);
+            if (e->modifiers() & Qt::ShiftModifier) {
+                d->currentMoveCommandIsSmear = true;
+                d->currentMoveCommand->copyOntoDocument();
+            }
             d->currentMoveCommand->moveTo(document()->selection()->topLeft() + QPoint(dx, dy));
             endDrawMove();
         } else
